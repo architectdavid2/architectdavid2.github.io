@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>David's Law &amp; The Adaptive Optical Building | Friday David</title>
+  <meta name="author" content="Friday David" />
+  <style>
+    :root { --bg:#0a0d14; --surface:#121723; --surface2:#1a2132; --amber:#f59e0b; --cyan:#38bdf8; --text:#f1f5f9; --muted:#94a3b8; --border:#263045; --ok:#10b981; --bad:#ef4444; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.6; user-select:none; }
+    a { color:var(--amber); text-decoration:none; }
+    .container { max-width:1040px; margin:0 auto; padding:0 18px; }
+    .lock-banner { background:#141926; border-bottom:1px solid var(--border); padding:10px 18px; font-size:0.84rem; color:var(--muted); display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; }
+    .lock-badge { color:var(--amber); font-weight:700; }
+    header { padding:60px 0 48px; border-bottom:1px solid var(--border); background:radial-gradient(circle at top,rgba(245,158,11,0.14),transparent 65%); }
+    .tag { display:inline-block; font-size:0.75rem; letter-spacing:0.1em; text-transform:uppercase; color:var(--amber); border:1px solid var(--amber); padding:4px 12px; border-radius:999px; margin-bottom:16px; }
+    h1 { font-size:clamp(1.9rem,4.5vw,3rem); line-height:1.15; margin-bottom:14px; }
+    .subtitle { font-size:1.08rem; color:var(--muted); max-width:740px; margin-bottom:24px; }
+    .author-meta { display:flex; flex-wrap:wrap; gap:16px; font-size:0.9rem; background:var(--surface); padding:14px 16px; border-radius:10px; border:1px solid var(--border); margin-bottom:24px; }
+    .btn-group { display:flex; flex-wrap:wrap; gap:12px; }
+    .btn { padding:12px 20px; border-radius:8px; font-weight:600; font-size:0.94rem; cursor:pointer; border:none; display:inline-flex; align-items:center; gap:8px; }
+    .btn-primary { background:var(--amber); color:#0a0d14; }
+    .btn-outline { background:transparent; color:var(--text); border:1px solid var(--border); }
+    section { padding:52px 0; border-bottom:1px solid var(--border); }
+    h2 { font-size:1.65rem; margin-bottom:10px; }
+    .section-desc { color:var(--muted); margin-bottom:28px; max-width:720px; }
+    .law-box { background:linear-gradient(135deg,var(--surface),#161d2d); border-left:4px solid var(--amber); padding:24px; border-radius:0 12px 12px 0; margin-bottom:32px; }
+    .law-box-label { font-size:0.78rem; text-transform:uppercase; letter-spacing:0.1em; color:var(--amber); font-weight:700; margin-bottom:8px; }
+    .law-quote { font-size:1.1rem; color:#fff; }
+    .grid-3 { display:grid; grid-template-columns:repeat(auto-fit,minmax(270px,1fr)); gap:20px; }
+    .card { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:22px; }
+    .card h3 { color:var(--amber); font-size:1.08rem; margin-bottom:8px; }
+    .card p { color:var(--muted); font-size:0.94rem; }
+    .sim-box { background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:22px; margin-bottom:22px; }
+    .sim-header { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:16px; }
+    .glass-screen { height:180px; border-radius:10px; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; padding:18px; transition:0.35s; background:#f8fafc; border:2px solid #cbd5e1; }
+    .glass-screen.polarized { background:#06121e; color:var(--cyan); border-color:var(--cyan); }
+    .glass-screen .naked-msg { color:#64748b; font-weight:600; }
+    .glass-screen.polarized .naked-msg { display:none; }
+    .glass-screen .secret-data { display:none; }
+    .glass-screen.polarized .secret-data { display:block; }
+    .louvers { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin-top:14px; }
+    .slat { height:100px; background:rgba(56,189,248,0.18); border:2px solid var(--cyan); border-radius:8px; display:flex; align-items:center; justify-content:center; text-align:center; font-weight:700; font-size:0.82rem; transition:0.3s; }
+    .slat.open { background:rgba(16,185,129,0.14); border-color:var(--ok); color:var(--ok); transform:scaleX(0.35); }
+    .slat.alert { background:rgba(239,68,68,0.2); border-color:var(--bad); color:var(--bad); }
+    .status-pill { margin-top:14px; padding:12px 14px; border-radius:8px; background:var(--surface2); font-size:0.9rem; }
+    .nda-card { background:linear-gradient(135deg,#161c2c,#1d1712); border:1px solid var(--amber); border-radius:14px; padding:28px; }
+    .contact-list { margin:18px 0 24px; display:flex; flex-direction:column; gap:8px; font-size:0.95rem; }
+    footer { padding:36px 0; text-align:center; color:var(--muted); font-size:0.85rem; }
+  </style>
+</head>
+<body oncontextmenu="return false;">
+  <div class="lock-banner">
+    <div><span class="lock-badge">🔒 OFFICIAL AUTHORSHIP RECORD</span> — Conceptualized &amp; Authored by <strong>Friday David</strong></div>
+    <div>Protected Technical Specification (2026) • Read-Only Archive</div>
+  </div>
+  <header>
+    <div class="container">
+      <div class="tag">Applied Optics • Smart Architecture • Autonomous Airspace Safety</div>
+      <h1>David's Law &amp; The Adaptive Optical Building</h1>
+      <p class="subtitle">Foundational Engineering Specification for Selective Optical Privacy, 19-Inch Millimeter-Wave Segmented Access Control, and Digital Airspace Geofencing.</p>
+      <div class="author-meta">
+        <span><strong>Principal Architect &amp; Author:</strong> Friday David</span>
+        <span><strong>Scale:</strong> 2.0-Hectare Complex &amp; 1:100 Lab Bench Model</span>
+        <span><strong>IP Status:</strong> All Rights Reserved / Patent-Pending Disclosure</span>
+      </div>
+      <div class="btn-group">
+        <a class="btn btn-primary" href="#simulator">Test Interactive Simulator</a>
+        <a class="btn btn-outline" href="#nda-access">Request Full Blueprint (NDA)</a>
+      </div>
+    </div>
+  </header>
+  <section id="principle">
+    <div class="container">
+      <h2>Chapter 1 — Foundational Engineering Principle</h2>
+      <p class="section-desc">David's Law defines how modern glass structures remain optically transparent to authorized observers while guaranteeing visual privacy, single-person physical security, and autonomous drone safety.</p>
+      <div class="law-box">
+        <div class="law-box-label">Formal Engineering Statement of David's Law</div>
+        <p class="law-quote">"Within a sensor-monitored building perimeter, visual privacy and physical doorway access are independently programmable: interior screens and rooms can be hidden from unaided eyes while remaining clear through polarization-matched glasses, and automated glass entry panels open strictly along the width of a verified person—provided that digital obstacle beacons continuously protect surrounding airspace."</p>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <h3>Rule 1: Polarization-Keyed Optical Privacy</h3>
+          <p>Architectural glass screens built without a front linear polarizer appear completely blank white to the naked eye, while anyone wearing calibrated polarized glasses sees crisp, high-contrast interior displays.</p>
+        </div>
+        <div class="card">
+          <h3>Rule 2: Segmented 19-Inch Biometric Access</h3>
+          <p>A modular wall of motorized tempered glass louvers controlled by a 60 GHz millimeter-wave radar array opens strictly across the width of one verified individual at a 19-inch (0.48 m) threshold while keeping adjacent panels locked against tailgating.</p>
+        </div>
+        <div class="card">
+          <h3>Rule 3: Digital Airspace Geofencing</h3>
+          <p>Because glass buildings are difficult for drone cameras to detect, a roof-mounted Unmanned Traffic Management (UTM) and Remote-ID beacon broadcasts the building's exact height and perimeter coordinates so autonomous drones climb safely overhead.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="simulator">
+    <div class="container">
+      <h2>Interactive Lab Verification Simulator</h2>
+      <p class="section-desc">Test the physical behavior of David's Law directly in your browser before building the 1:100 tabletop prototype.</p>
+      <div class="sim-box">
+        <div class="sim-header">
+          <div>
+            <h3>Test 1: Cross-Polarized Optical Privacy Wall (Rule 1)</h3>
+            <p style="color:var(--muted);font-size:0.9rem;">Toggle polarized eyewear to reveal hidden telemetry on the glass screen.</p>
+          </div>
+          <button class="btn btn-primary" id="glassesBtn" onclick="toggleGlasses()">Put On Polarized Glasses</button>
+        </div>
+        <div class="glass-screen" id="glassScreen">
+          <div class="naked-msg">[ UNAIDED EYE VIEW: 100% BLANK WHITE DIFFUSED GLASS ]</div>
+          <div class="secret-data">
+            <div style="font-size:0.82rem;letter-spacing:0.1em;color:var(--amber);">POLARIZATION KEY MATCHED (θ = 0°)</div>
+            <div style="font-size:1.2rem;font-weight:700;margin:6px 0;">INDOOR TELEMETRY: 22.4°C • PERIMETER: SECURE</div>
+            <div style="font-size:0.88rem;color:#e2e8f0;">UTM Airspace Beacon Active • 360° 589 nm LiDAR Online</div>
+          </div>
+        </div>
+      </div>
+      <div class="sim-box">
+        <div class="sim-header">
+          <div>
+            <h3>Test 2: 19-Inch (0.48 m) mmWave Anti-Tailgating Gate (Rule 2)</h3>
+            <p style="color:var(--muted);font-size:0.9rem;">Simulate approaching the 60 GHz radar threshold at Slat #2.</p>
+          </div>
+          <div class="btn-group">
+            <button class="btn btn-outline" onclick="simGate('idle')">Reset Gate</button>
+            <button class="btn btn-primary" onclick="simGate('single')">1 Authorized Person</button>
+            <button class="btn btn-outline" style="border-color:var(--bad);color:var(--bad);" onclick="simGate('tailgate')">2 People (Tailgate)</button>
+          </div>
+        </div>
+        <div class="louvers">
+          <div class="slat" id="s1">SLAT #1<br>LOCKED</div>
+          <div class="slat" id="s2">SLAT #2<br>LOCKED</div>
+          <div class="slat" id="s3">SLAT #3<br>LOCKED</div>
+          <div class="slat" id="s4">SLAT #4<br>LOCKED</div>
+        </div>
+        <div class="status-pill" id="gateStatus">Radar Status: Standby. Monitoring 19-inch (0.48 m) perimeter threshold.</div>
+      </div>
+    </div>
+  </section>
+  <section id="nda-access">
+    <div class="container">
+      <div class="nda-card">
+        <div class="tag">Protected Engineering Files</div>
+        <h2>Request Full Hardware Matrix &amp; 1:100 Lab Protocol</h2>
+        <p style="color:var(--muted);margin:14px 0 20px;max-width:740px;">To protect intellectual property and patent novelty, the complete <strong>Chapter 3 Commercial Hardware Matrix</strong> and <strong>Chapter 4 Step-by-Step Laboratory Proof Protocol</strong> are released to verified investors, university research labs, and engineering partners under a Mutual Non-Disclosure Agreement (NDA).</p>
+        <div class="contact-list">
+          <div><strong>Author:</strong> Friday David</div>
+          <div><strong>Email:</strong> <a href="mailto:architectdavid004@gmail.com">architectdavid004@gmail.com</a></div>
+          <div><strong>WhatsApp / Direct Contact:</strong> <a href="https://wa.me" target="_blank">+234 916 463 3114</a> (Handle: @Davinci._2)</div>
+        </div>
+        <div class="btn-group">
+          <a class="btn btn-primary" href="mailto:architectdavid004@https://gmail.com">Request via Email</a>
+          <a class="btn btn-outline" href="https://wa.me." target="_blank">Message on WhatsApp (@Davinci._2)</a>
+        </div>
+      </div>
+    </div>
+  </section>
+  <footer>
+    <div class="container">
+      <p><strong>&copy; 2026 Friday David. All Rights Reserved.</strong></p>
+      <p style="margin-top:6px;">"David's Law &amp; The Adaptive Optical Building" is an original architectural and engineering specification authored by Friday David. Unauthorized reproduction, alteration, or commercial claim without written consent is strictly prohibited.</p>
+    </div>
+  </footer>
+  <script>
+    var glassesOn = false;
+    function toggleGlasses() {
+      glassesOn = !glassesOn;
+      var screen = document.getElementById('glassScreen');
+      var btn = document.getElementById('glassesBtn');
+      screen.classList.toggle('polarized', glassesOn);
+      btn.textContent = glassesOn ? 'Remove Polarized Glasses' : 'Put On Polarized Glasses';
+    }
+    function simGate(mode) {
+      var slats = ['s1','s2','s3','s4'].map(function(id) { return document.getElementById(id); });
+      var status = document.getElementById('gateStatus');
+      slats.forEach(function(s, i) { s.className = 'slat'; s.innerHTML = 'SLAT #' + (i+1) + '<br>LOCKED'; });
+      if (mode === 'single') {
+        slats[1].classList.add('open');
+        slats[1].innerHTML = 'SLAT #2<br>OPEN (0.38s)';
+        status.innerHTML = '<strong>ACCESS GRANTED:</strong> 1 authorized UWB target verified at 19 inches (0.48 m). Only Slat #2 opened; Slats #1, #3, #4 remain locked.';
+      } else if (mode === 'tailgate') {
+        slats.forEach(function(s, i) { s.classList.add('alert'); s.innerHTML = 'SLAT #' + (i+1) + '<br>HOLD'; });
+        status.innerHTML = '<strong>TAILGATING BLOCKED:</strong> 60 GHz mmWave radar detected 2 spatial reflections within 19 inches. All panels locked until unauthorized target steps back.';
+      } else {
+        status.textContent = 'Radar Status: Standby. Monitoring 19-inch (0.48 m) perimeter threshold.';
+      }
+    }
+  </script>
+</body>
+</html>
