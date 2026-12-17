@@ -3,312 +3,238 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>David's Law &amp; The Adaptive Optical Building | Official Digital Book</title>
+  <title>David's Law &amp; The Adaptive Optical Building | Friday David</title>
   <meta name="author" content="Friday David" />
   <style>
-    :root {
-      --bg: #05080f;
-      --panel: #0b111e;
-      --panel2: #11192c;
-      --amber: #f59e0b;
-      --amber-soft: rgba(245, 158, 11, 0.14);
-      --cyan: #38bdf8;
-      --cyan-soft: rgba(56, 189, 248, 0.14);
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --border: #1e293b;
-      --ok: #10b981;
-      --bad: #ef4444;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: radial-gradient(circle at 50% 0%, #0f1b33 0%, var(--bg) 60%);
-      color: var(--text);
-      line-height: 1.65;
-      user-select: none;
-    }
-    a { color: var(--amber); text-decoration: none; }
-    .container { max-width: 1060px; margin: 0 auto; padding: 0 18px; }
-
-    /* Top Security Bar */
-    .top-lock {
-      background: rgba(11, 17, 30, 0.95);
-      border-bottom: 1px solid var(--border);
-      padding: 10px 18px;
-      font-size: 0.82rem;
-      color: var(--muted);
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-    .top-lock strong { color: var(--amber); }
-
-    /* Hero Header */
-    header {
-      padding: 54px 0 38px;
-      text-align: center;
-      border-bottom: 1px solid var(--border);
-    }
-    .eyebrow {
-      display: inline-block;
-      font-size: 0.74rem;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--cyan);
-      background: var(--cyan-soft);
-      border: 1px solid rgba(56, 189, 248, 0.35);
-      padding: 5px 14px;
-      border-radius: 999px;
-      margin-bottom: 16px;
-    }
-    h1 {
-      font-size: clamp(1.95rem, 4.6vw, 3.2rem);
-      letter-spacing: -0.02em;
-      line-height: 1.15;
-      margin-bottom: 12px;
-      background: linear-gradient(90deg, #ffffff, #cbd5e1);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-    .hero-sub {
-      color: var(--muted);
-      font-size: 1.05rem;
-      max-width: 740px;
-      margin: 0 auto 24px;
-    }
-    .meta-strip {
-      display: inline-flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 18px;
-      background: var(--panel);
-      border: 1px solid var(--border);
-      padding: 12px 20px;
-      border-radius: 12px;
-      font-size: 0.88rem;
-    }
-    .meta-strip span strong { color: var(--amber); }
-
-    /* Interactive Book Navigation */
-    .book-wrapper { padding: 40px 0 60px; }
-    .book-tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      justify-content: center;
-      margin-bottom: 24px;
-    }
-    .tab-btn {
-      background: var(--panel);
-      color: var(--muted);
-      border: 1px solid var(--border);
-      padding: 10px 16px;
-      border-radius: 10px;
-      font-size: 0.88rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: 0.25s;
-    }
-    .tab-btn:hover { border-color: var(--cyan); color: #fff; }
-    .tab-btn.active {
-      background: linear-gradient(135deg, var(--amber), #d97706);
-      color: #05080f;
-      border-color: var(--amber);
-      box-shadow: 0 0 20px rgba(245, 158, 11, 0.3);
-    }
-
-    /* Book Page Card */
-    .book-page {
-      display: none;
-      background: linear-gradient(180deg, var(--panel) 0%, #080d18 100%);
-      border: 1px solid var(--border);
-      border-top: 3px solid var(--amber);
-      border-radius: 18px;
-      padding: clamp(22px, 4vw, 40px);
-      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65);
-      animation: fadeIn 0.35s ease;
-    }
-    .book-page.active { display: block; }
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
-
-    .page-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 14px;
-      margin-bottom: 24px;
-    }
-    .chapter-tag { color: var(--amber); font-size: 0.8rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
-    .page-num { color: var(--muted); font-size: 0.84rem; background: var(--panel2); padding: 4px 12px; border-radius: 999px; }
-
-    h2 { font-size: 1.7rem; margin-bottom: 12px; color: #fff; }
-    .lead { color: var(--muted); margin-bottom: 24px; font-size: 1rem; }
-
-    /* Formal Law Quote Box */
-    .law-statement {
-      background: linear-gradient(135deg, rgba(245, 158, 11, 0.1), rgba(56, 189, 248, 0.06));
-      border-left: 4px solid var(--amber);
-      border-radius: 0 14px 14px 0;
-      padding: 24px;
-      margin: 22px 0;
-    }
-    .law-statement .title { color: var(--amber); font-size: 0.78rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 8px; }
-    .law-statement p { font-size: 1.12rem; color: #ffffff; font-weight: 500; }
-
-    /* Grids & Cards */
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 18px; margin-top: 18px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; margin-top: 18px; }
-    .spec-card {
-      background: var(--panel2);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 20px;
-    }
-    .spec-card h3 { color: var(--cyan); font-size: 1.05rem; margin-bottom: 8px; }
-    .spec-card p, .spec-card li { color: var(--muted); font-size: 0.93rem; }
-    .spec-card ul { padding-left: 18px; margin-top: 8px; }
-
-    /* Figure Frame */
-    .figure-frame {
-      background: #060a12;
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 16px;
-      margin: 20px 0;
-      text-align: center;
-    }
-    .figure-frame img {
-      max-width: 100%;
-      border-radius: 10px;
-      border: 1px solid #1e293b;
-      display: block;
-      margin: 0 auto;
-    }
-    .figure-caption {
-      margin-top: 12px;
-      font-size: 0.88rem;
-      color: var(--muted);
-      text-align: left;
-    }
-    .figure-caption strong { color: var(--amber); }
-
-    /* Hardware Table */
-    .table-wrap { overflow-x: auto; margin-top: 16px; border-radius: 12px; border: 1px solid var(--border); }
-    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
-    th { background: #141e33; color: var(--amber); text-align: left; padding: 14px; border-bottom: 1px solid var(--border); }
-    td { padding: 14px; border-bottom: 1px solid var(--border); color: var(--muted); vertical-align: top; }
-    td strong { color: #fff; }
-
-    /* Simulators */
-    .sim-panel { background: var(--panel2); border: 1px solid var(--border); border-radius: 12px; padding: 20px; margin-top: 20px; }
-    .glass-demo {
-      height: 150px;
-      border-radius: 10px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      text-align: center;
-      padding: 16px;
-      margin-top: 14px;
-      background: #f8fafc;
-      color: #64748b;
-      font-weight: 700;
-      transition: 0.35s;
-    }
-    .glass-demo.active {
-      background: #04101d;
-      color: var(--cyan);
-      border: 1px solid var(--cyan);
-      box-shadow: inset 0 0 25px rgba(56, 189, 248, 0.25);
-    }
-    .louvers { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 14px; }
-    .slat {
-      height: 85px;
-      background: rgba(56, 189, 248, 0.14);
-      border: 2px solid var(--cyan);
-      border-radius: 8px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      font-size: 0.8rem;
-      font-weight: 700;
-      transition: 0.3s;
-    }
-    .slat.open { background: rgba(16, 185, 129, 0.16); border-color: var(--ok); color: var(--ok); transform: scaleX(0.35); }
-    .slat.alert { background: rgba(239, 68, 68, 0.2); border-color: var(--bad); color: var(--bad); }
-
-    /* Buttons & Footer Nav */
-    .btn {
-      padding: 11px 18px;
-      border-radius: 8px;
-      font-weight: 600;
-      font-size: 0.9rem;
-      cursor: pointer;
-      border: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .btn-amber { background: var(--amber); color: #05080f; }
-    .btn-cyan { background: var(--cyan); color: #05080f; }
-    .btn-ghost { background: transparent; color: var(--text); border: 1px solid var(--border); }
-    .page-footer-nav {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-top: 32px;
-      padding-top: 20px;
-      border-top: 1px solid var(--border);
-    }
-
-    /* Compliance Box */
-    .compliance-box {
-      background: rgba(245, 158, 11, 0.08);
-      border: 1px solid rgba(245, 158, 11, 0.4);
-      border-radius: 12px;
-      padding: 18px;
-      margin-top: 22px;
-      font-size: 0.92rem;
-      color: var(--muted);
-    }
-    .compliance-box strong { color: var(--amber); }
-
-    /* Contact Section */
-    .contact-bar {
-      background: var(--panel);
-      border-top: 1px solid var(--border);
-      padding: 44px 0;
-      text-align: center;
-    }
-    .contact-links {
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 14px;
-      margin: 20px 0;
-    }
-    footer {
-      padding: 26px 18px;
-      text-align: center;
-      font-size: 0.84rem;
-      color: var(--muted);
-      border-top: 1px solid var(--border);
-    }
+    :root { --bg:#05080f; --panel:#0b111e; --panel2:#11192c; --amber:#f59e0b; --cyan:#38bdf8; --text:#f8fafc; --muted:#94a3b8; --border:#1e293b; --ok:#10b981; --bad:#ef4444; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:radial-gradient(circle at 50% 0%,#0f1b33 0%,var(--bg) 60%); color:var(--text); line-height:1.6; user-select:none; }
+    a { color:var(--amber); text-decoration:none; }
+    .container { max-width:1020px; margin:0 auto; padding:0 16px; }
+    .top-lock { background:#0b111e; border-bottom:1px solid var(--border); padding:10px 16px; font-size:0.82rem; color:var(--muted); display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; }
+    .top-lock strong { color:var(--amber); }
+    .hero { padding:46px 0 34px; text-align:center; border-bottom:1px solid var(--border); }
+    .eyebrow { display:inline-block; font-size:0.74rem; letter-spacing:0.12em; text-transform:uppercase; color:var(--cyan); background:rgba(56,189,248,0.12); border:1px solid rgba(56,189,248,0.35); padding:5px 14px; border-radius:999px; margin-bottom:14px; }
+    h1 { font-size:clamp(1.85rem,4.5vw,3rem); line-height:1.15; margin-bottom:12px; color:#fff; }
+    .hero-sub { color:var(--muted); font-size:1.02rem; max-width:720px; margin:0 auto 20px; }
+    .meta-strip { display:inline-flex; flex-wrap:wrap; justify-content:center; gap:14px; background:var(--panel); border:1px solid var(--border); padding:10px 18px; border-radius:12px; font-size:0.86rem; margin-bottom:20px; }
+    .meta-strip strong { color:var(--amber); }
+    .book-wrap { padding:34px 0 54px; }
+    .tabs { display:flex; flex-wrap:wrap; gap:8px; justify-content:center; margin-bottom:22px; }
+    .tab-btn { background:var(--panel); color:var(--muted); border:1px solid var(--border); padding:10px 14px; border-radius:10px; font-size:0.85rem; font-weight:600; cursor:pointer; }
+    .tab-btn.active { background:var(--amber); color:#05080f; border-color:var(--amber); }
+    .page { display:none; background:var(--panel); border:1px solid var(--border); border-top:3px solid var(--amber); border-radius:16px; padding:clamp(18px,4vw,34px); box-shadow:0 20px 50px rgba(0,0,0,0.6); }
+    .page.active { display:block; }
+    .page-top { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; border-bottom:1px solid var(--border); padding-bottom:12px; margin-bottom:20px; }
+    .chap { color:var(--amber); font-size:0.78rem; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; }
+    .pnum { color:var(--muted); font-size:0.82rem; background:var(--panel2); padding:4px 12px; border-radius:999px; }
+    h2 { font-size:1.55rem; margin-bottom:10px; color:#fff; }
+    .lead { color:var(--muted); margin-bottom:18px; font-size:0.96rem; }
+    .law-box { background:rgba(245,158,11,0.09); border-left:4px solid var(--amber); border-radius:0 12px 12px 0; padding:20px; margin:18px 0; }
+    .law-title { color:var(--amber); font-size:0.76rem; font-weight:800; letter-spacing:0.1em; text-transform:uppercase; margin-bottom:6px; }
+    .law-box p { font-size:1.05rem; color:#fff; font-weight:500; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:16px; margin-top:16px; }
+    .card { background:var(--panel2); border:1px solid var(--border); border-radius:12px; padding:18px; }
+    .card h3 { color:var(--cyan); font-size:1rem; margin-bottom:8px; }
+    .card p { color:var(--muted); font-size:0.91rem; }
+    .fig-box { background:#060a12; border:1px solid var(--border); border-radius:14px; padding:14px; margin:18px 0; }
+    .fig-box img { width:100%; border-radius:10px; display:block; }
+    .fig-cap { margin-top:10px; font-size:0.86rem; color:var(--muted); }
+    .fig-cap strong { color:var(--amber); }
+    .matrix-row { background:var(--panel2); border:1px solid var(--border); border-radius:12px; padding:16px; margin-bottom:12px; }
+    .matrix-row h4 { color:var(--amber); margin-bottom:6px; font-size:1rem; }
+    .matrix-row p { color:var(--muted); font-size:0.91rem; margin-top:4px; }
+    .matrix-row strong { color:#fff; }
+    .sim { background:var(--panel2); border:1px solid var(--border); border-radius:12px; padding:18px; margin-top:18px; }
+    .glass-demo { height:130px; border-radius:10px; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:14px; margin-top:12px; background:#f8fafc; color:#64748b; font-weight:700; transition:0.3s; }
+    .glass-demo.on { background:#04101d; color:var(--cyan); border:1px solid var(--cyan); }
+    .louvers { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin-top:12px; }
+    .slat { height:76px; background:rgba(56,189,248,0.14); border:2px solid var(--cyan); border-radius:8px; display:flex; align-items:center; justify-content:center; text-align:center; font-size:0.78rem; font-weight:700; transition:0.3s; }
+    .slat.open { background:rgba(16,185,129,0.16); border-color:var(--ok); color:var(--ok); transform:scaleX(0.35); }
+    .slat.alert { background:rgba(239,68,68,0.2); border-color:var(--bad); color:var(--bad); }
+    .btn { padding:10px 16px; border-radius:8px; font-weight:600; font-size:0.88rem; cursor:pointer; border:none; display:inline-flex; align-items:center; gap:6px; margin:4px 4px 4px 0; }
+    .btn-amber { background:var(--amber); color:#05080f; }
+    .btn-cyan { background:var(--cyan); color:#05080f; }
+    .btn-ghost { background:transparent; color:var(--text); border:1px solid var(--border); }
+    .nav-row { display:flex; justify-content:space-between; align-items:center; margin-top:26px; padding-top:16px; border-top:1px solid var(--border); }
+    .notice { background:rgba(245,158,11,0.08); border:1px solid rgba(245,158,11,0.4); border-radius:12px; padding:16px; margin-top:18px; font-size:0.9rem; color:var(--muted); }
+    .notice strong { color:var(--amber); }
+    .contact { background:var(--panel); border-top:1px solid var(--border); padding:38px 16px; text-align:center; }
+    .footer { padding:24px 16px; text-align:center; font-size:0.82rem; color:var(--muted); border-top:1px solid var(--border); }
   </style>
 </head>
 <body oncontextmenu="return false;">
-
   <div class="top-lock">
     <div>🔒 <strong>OFFICIAL SPECIFICATION BOOK</strong> • Authored &amp; Conceptualized by <strong>Friday David</strong></div>
-    <div>Edition: Labeled Architectural &amp; Lab-Proven Specification (2026)</div>
+    <div>Labeled Architectural &amp; Lab-Proven Specification (2026)</div>
   </div>
-
-  <header>
+  <div class="hero">
     <div class="container">
+      <div class="eyebrow">Applied Optics • Smart Architecture • Autonomous Airspace Safety</div>
+      <h1>David's Law &amp; The Adaptive Optical Building</h1>
+      <p class="hero-sub">Real-World Architectural Blueprint, Buildable Hardware Specification &amp; Laboratory Proof Protocol</p>
+      <div class="meta-strip">
+        <span><strong>Author:</strong> Friday David</span>
+        <span><strong>Complex:</strong> 2.0 Hectares</span>
+        <span><strong>Lab Model:</strong> 1:100 (1.0 m &times; 1.0 m &times; 0.5 m)</span>
+      </div>
+      <div>
+        <a class="btn btn-amber" href="davids-law.pdf" target="_blank">📄 Open Full 5-Page PDF Book</a>
+        <a class="btn btn-cyan" href="#contact-sec">Connect with Friday David</a>
+      </div>
+    </div>
+  </div>
+  <div class="book-wrap">
+    <div class="container">
+      <div class="tabs">
+        <button class="tab-btn active" onclick="showPage(1)">Page 1: Exterior</button>
+        <button class="tab-btn" onclick="showPage(2)">Page 2: David's Law</button>
+        <button class="tab-btn" onclick="showPage(3)">Page 3: Interior</button>
+        <button class="tab-btn" onclick="showPage(4)">Page 4: Hardware</button>
+        <button class="tab-btn" onclick="showPage(5)">Page 5: 1m Lab Proof</button>
+      </div>
+      <div class="page active" id="p1">
+        <div class="page-top"><span class="chap">Architectural Overview • Figure 0.1</span><span class="pnum">Page 1 of 5</span></div>
+        <h2>Labeled Exterior Architectural Building (2.0-Hectare Complex)</h2>
+        <p class="lead">The Stealth Dome Residence integrates programmable optical privacy, perimeter LiDAR security, segmented biometric access, and autonomous drone geofencing.</p>
+        <div class="fig-box">
+          <img src="figure1.jpg" alt="Figure 0.1 Exterior Architectural Building" />
+          <p class="fig-cap"><strong>Figure 0.1 — Labeled Exterior Architectural Building:</strong> (1) 360&deg; 589 nm amber LED + 2D LiDAR ground perimeter, (2) structural steel-and-glass facade with PDLC and cross-polarized privacy film, (3) 19-inch (0.48 m) 60 GHz mmWave segmented gate, and (4) roof-mounted digital UTM / Remote-ID drone beacon.</p>
+        </div>
+        <div class="grid">
+          <div class="card"><h3>1. 360&deg; 589 nm Amber LED + LiDAR</h3><p>Marks the exact property border with amber light while invisible 2D LiDAR detects any footstep crossing the perimeter.</p></div>
+          <div class="card"><h3>2. PDLC + Cross-Polarized Facade</h3><p>Switchable PDLC smart film paired with cross-polarized glass screens hides interior displays as blank white to unaided eyes.</p></div>
+          <div class="card"><h3>3. 19-Inch mmWave Segmented Gate</h3><p>60 GHz radar doorway opens strictly across one verified person's width at 0.48 m while locking adjacent louvers.</p></div>
+          <div class="card"><h3>4. Roof UTM / Remote-ID Beacon</h3><p>Broadcasts 3D structural coordinates and roof height so autonomous drones safely route overhead.</p></div>
+        </div>
+        <div class="nav-row"><span></span><button class="btn btn-amber" onclick="showPage(2)">Next: Page 2 — David's Law &rarr;</button></div>
+      </div>
+
+      <div class="page" id="p2">
+        <div class="page-top"><span class="chap">Chapter 1 — Foundational Engineering Principle</span><span class="pnum">Page 2 of 5</span></div>
+        <h2>David's Law of Selective Optical Privacy &amp; Segmented Access Control</h2>
+        <div class="law-box">
+          <div class="law-title">Formal Engineering Statement of David's Law</div>
+          <p>"Within a sensor-monitored building perimeter, visual privacy and physical doorway access are independently programmable: interior screens and rooms can be hidden from unaided eyes while remaining clear through polarization-matched glasses, and automated glass entry panels open strictly along the width of a verified person—provided that digital obstacle beacons continuously protect surrounding airspace."</p>
+        </div>
+        <div class="grid">
+          <div class="card"><h3>Rule 1: Polarization-Keyed Privacy</h3><p>Glass screens built without a front linear polarizer look 100% blank white to the naked eye, revealing crisp displays only through calibrated polarized glasses.</p></div>
+          <div class="card"><h3>Rule 2: 19-Inch Biometric Access</h3><p>Motorized tempered glass louvers controlled by 60 GHz mmWave radar open only one panel matching a verified person at 0.48 m while blocking tailgating.</p></div>
+          <div class="card"><h3>Rule 3: Digital Airspace Geofencing</h3><p>Roof-mounted UTM and Remote-ID beacons broadcast exact building height and coordinates so autonomous drones climb safely overhead.</p></div>
+        </div>
+        <div class="sim">
+          <p style="margin-bottom:8px;"><strong>Interactive Verification — Test Rule 1 &amp; Rule 2:</strong></p>
+          <button class="btn btn-amber" id="gBtn" onclick="toggleGlass()">Put On Polarized Glasses</button>
+          <button class="btn btn-cyan" onclick="testGate('one')">1 Authorized Person (19 in)</button>
+          <button class="btn btn-ghost" style="border-color:var(--bad);color:var(--bad);" onclick="testGate('two')">2 People (Tailgate Block)</button>
+          <div class="glass-demo" id="gBox">[ UNAIDED EYE VIEW: 100% BLANK WHITE DIFFUSED GLASS ]</div>
+          <div class="louvers">
+            <div class="slat" id="l1">SLAT #1<br>LOCKED</div>
+            <div class="slat" id="l2">SLAT #2<br>LOCKED</div>
+            <div class="slat" id="l3">SLAT #3<br>LOCKED</div>
+            <div class="slat" id="l4">SLAT #4<br>LOCKED</div>
+          </div>
+          <p id="gNote" style="margin-top:10px;font-size:0.88rem;color:var(--muted);">Radar Status: Standby at 19-inch (0.48 m) threshold.</p>
+        </div>
+        <div class="nav-row"><button class="btn btn-ghost" onclick="showPage(1)">&larr; Page 1</button><button class="btn btn-amber" onclick="showPage(3)">Next: Page 3 — Interior &rarr;</button></div>
+      </div>
+      <div class="page" id="p3">
+        <div class="page-top"><span class="chap">Chapter 2 — Interior Augmented Optical Habitat</span><span class="pnum">Page 3 of 5</span></div>
+        <h2>Labeled Interior Smart-Glass Architecture</h2>
+        <p class="lead">Structural glass partitions double as transparent Augmented Optical (AO) information screens while maintaining panoramic views of the surrounding landscape.</p>
+        <div class="fig-box">
+          <img src="figure2.jpg" alt="Figure 0.2 Interior Smart-Glass Architecture" />
+          <p class="fig-cap"><strong>Figure 0.2 — Labeled Interior Augmented Optical (AO) Building Environment:</strong> (1) cross-polarized transparent OLED glass displays, (2) smart IoT indoor climate telemetry (22.4&deg;C), (3) automated robotic culinary assistance, and (4) one-way polarized exterior structural glazing.</p>
+        </div>
+        <div class="grid">
+          <div class="card"><h3>Cross-Polarized Transparent OLED</h3><p>Projects live world maps, security telemetry, and alerts visible strictly through polarized eyewear.</p></div>
+          <div class="card"><h3>Smart IoT Climate Telemetry (22.4&deg;C)</h3><p>Automated environmental sensors regulate indoor comfort across the multi-level glass enclosure.</p></div>
+          <div class="card"><h3>Automated Robotic Culinary Unit</h3><p>Integrated smart-habitat kitchen automation built seamlessly into the open interior layout.</p></div>
+          <div class="card"><h3>One-Way Polarized Glazing</h3><p>Preserves panoramic outdoor views while blocking unauthorized external visual intrusion.</p></div>
+        </div>
+        <div class="nav-row"><button class="btn btn-ghost" onclick="showPage(2)">&larr; Page 2</button><button class="btn btn-amber" onclick="showPage(4)">Next: Page 4 — Hardware &rarr;</button></div>
+      </div>
+
+      <div class="page" id="p4">
+        <div class="page-top"><span class="chap">Chapter 3 — Commercial Hardware Matrix</span><span class="pnum">Page 4 of 5</span></div>
+        <h2>How Every Labeled Feature Works with Real Commercial Technology</h2>
+        <div class="matrix-row"><h4>1. 360&deg; 589 nm Amber LED + LiDAR Perimeter</h4><p><strong>Hardware:</strong> 589 nm Amber Waterproof LED Channels + 2D LiDAR Perimeter Scanners.</p><p><strong>Operation:</strong> Marks the exact property border with amber light while an invisible ground-level LiDAR beam detects any footstep crossing the line.</p></div>
+        <div class="matrix-row"><h4>2. PDLC + Cross-Polarized Glass Facade</h4><p><strong>Hardware:</strong> Cross-Polarized Glass Displays + Switchable PDLC Smart Film + Polarized Eyewear.</p><p><strong>Operation:</strong> Without glasses, glass walls appear solid blank white; with polarized glasses, the outer filter is restored and interior screens become crystal clear.</p></div>
+        <div class="matrix-row"><h4>3. 19-Inch (0.48 m) mmWave Segmented Gate</h4><p><strong>Hardware:</strong> 60 GHz Millimeter-Wave Radar + UWB Digital Key + Vertical Glass Louvers on Linear Actuators.</p><p><strong>Operation:</strong> Measures exact distance at 19 inches (0.48 m), confirms encrypted identity, and slides open only the single vertical glass panel (0.6 m wide) in front of that person.</p></div>
+        <div class="matrix-row"><h4>4. Cross-Polarized Transparent OLED Glass</h4><p><strong>Hardware:</strong> Transparent Micro-LED / OLED Architectural Glass + Smart HVAC Sensors (22.4&deg;C).</p><p><strong>Operation:</strong> Projects live indoor climate data, security alerts, and flight maps onto interior glass partitions while keeping outdoor views visible.</p></div>
+        <div class="matrix-row"><h4>5. Roof UTM / Remote-ID Drone Beacon</h4><p><strong>Hardware:</strong> Wi-Fi / Bluetooth Remote-ID Broadcast Beacon + MAVLink UTM Geofence Transmitter.</p><p><strong>Operation:</strong> Transmits the building's 3D coordinates and roof height to autonomous drones so they automatically climb over the roof.</p></div>
+        <div class="nav-row"><button class="btn btn-ghost" onclick="showPage(3)">&larr; Page 3</button><button class="btn btn-amber" onclick="showPage(5)">Next: Page 5 — 1m Lab Proof &rarr;</button></div>
+      </div>
+
+      <div class="page" id="p5">
+        <div class="page-top"><span class="chap">Chapter 4 — Laboratory Proof Protocol (1:100 Model)</span><span class="pnum">Page 5 of 5</span></div>
+        <h2>How to Build and Prove David's Law on a 1-Meter Lab Bench</h2>
+        <p class="lead">Verify every claim of David's Law using a <strong>1.0 m &times; 1.0 m &times; 0.5 m</strong> tabletop architectural model:</p>
+        <div class="matrix-row"><h4>Step 1 — Cross-Polarized Optical Wall</h4><p>Peel the front linear polarizing film off a commercial LCD panel and mount it as the front wall. <strong>Proof:</strong> Naked eye sees 100% blank white; holding a linear polarized lens reveals full color telemetry.</p></div>
+        <div class="matrix-row"><h4>Step 2 — 19-Inch mmWave Gate</h4><p>Wire four vertical acrylic/glass slats to linear servo actuators, an ESP32/STM32, a <strong>60 GHz mmWave radar</strong> (TI IWR6843), and a UWB key tag. <strong>Proof:</strong> At 19 inches (0.48 m), Slat #2 opens in &lt;0.4 s while Slats #1, #3, #4 stay locked.</p></div>
+        <div class="matrix-row"><h4>Step 3 — Anti-Tailgating Test</h4><p>Move two targets side-by-side within 19 inches (one authorized UWB, one unauthorized). <strong>Proof:</strong> Radar detects two reflections and keeps all slats locked until the extra target steps back.</p></div>
+        <div class="matrix-row"><h4>Step 4 — Indoor Drone Geofence</h4><p>Activate a local MAVLink / Wi-Fi Remote-ID obstacle beacon inside a netted flight cage. <strong>Proof:</strong> An autonomous PX4/ArduPilot drone automatically pitches up and climbs cleanly over the model.</p></div>
+        <div class="notice"><strong>Real-World Aviation Safety &amp; Legal Rule (NCAA / FAA / EASA Compliance):</strong> Never broadcast on restricted 1090 MHz / 978 MHz commercial aircraft ADS-B frequencies. Register coordinates in national obstacle databases (e-TOD) and broadcast low-power Wi-Fi/Bluetooth <strong>Remote-ID / UTM geofence signals</strong>.</div>
+        <div class="nav-row"><button class="btn btn-ghost" onclick="showPage(4)">&larr; Page 4</button><a class="btn btn-amber" href="davids-law.pdf" target="_blank">📄 Download Full PDF</a></div>
+      </div>
+    </div>
+  </div>
+  <div class="contact" id="contact-sec">
+    <div class="container">
+      <div class="eyebrow">Authorship, Research &amp; Collaboration</div>
+      <h2>Principal Architect: Friday David</h2>
+      <p style="color:var(--muted);margin:8px 0 18px;">Reach out for research collaboration, architectural commissions, or licensing:</p>
+      <a class="btn btn-amber" href="mailto:architectdavid004@gmail.com">Email: architectdavid004@gmail.com</a>
+      <a class="btn btn-cyan" href="https://wa.me" target="_blank">WhatsApp: +234 916 463 3114 (@Davinci._2)</a>
+    </div>
+  </div>
+  <div class="footer">
+    <p><strong>&copy; 2026 Friday David. All Rights Reserved.</strong></p>
+    <p style="margin-top:6px;">"David's Law &amp; The Adaptive Optical Building" — Official Specification Book authored and conceptualized by Friday David.</p>
+  </div>
+  <script>
+    function showPage(n) {
+      for (var i = 1; i <= 5; i++) {
+        document.getElementById('p' + i).className = (i === n) ? 'page active' : 'page';
+        document.querySelectorAll('.tab-btn')[i - 1].className = (i === n) ? 'tab-btn active' : 'tab-btn';
+      }
+      window.scrollTo({ top: document.querySelector('.book-wrap').offsetTop - 15, behavior: 'smooth' });
+    }
+    var gOn = false;
+    function toggleGlass() {
+      gOn = !gOn;
+      var box = document.getElementById('gBox');
+      var btn = document.getElementById('gBtn');
+      if (gOn) {
+        box.className = 'glass-demo on';
+        box.innerHTML = '<div>POLARIZATION ALIGNED (&theta; = 0&deg;)</div><div style="font-size:1.1rem;margin:4px 0;">INDOOR TELEMETRY: 22.4&deg;C &bull; PERIMETER: SECURE</div><div style="font-size:0.84rem;color:#cbd5e1;">UTM Beacon Active &bull; 360&deg; 589 nm LiDAR Online</div>';
+        btn.textContent = 'Remove Polarized Glasses';
+      } else {
+        box.className = 'glass-demo';
+        box.textContent = '[ UNAIDED EYE VIEW: 100% BLANK WHITE DIFFUSED GLASS ]';
+        btn.textContent = 'Put On Polarized Glasses';
+      }
+    }
+    function testGate(mode) {
+      var note = document.getElementById('gNote');
+      for (var i = 1; i <= 4; i++) {
+        var el = document.getElementById('l' + i);
+        el.className = 'slat';
+        el.innerHTML = 'SLAT #' + i + '<br>LOCKED';
+      }
+      if (mode === 'one') {
+        document.getElementById('l2').className = 'slat open';
+        document.getElementById('l2').innerHTML = 'SLAT #2<br>OPEN (0.38s)';
+        note.innerHTML = '<strong style="color:#10b981;">ACCESS GRANTED:</strong> 1 authorized target at 19 in (0.48 m). Slat #2 opened; Slats #1, #3, #4 locked.';
+      } else if (mode === 'two') {
+        for (var j = 1; j <= 4; j++) {
+          var s = document.getElementById('l' + j);
+          s.className = 'slat alert';
+          s.innerHTML = 'SLAT #' + j + '<br>HOLD';
+        }
+        note.innerHTML = '<strong style="color:#ef4444;">TAILGATE BLOCKED:</strong> 60 GHz radar detected 2 targets within 19 inches. All panels locked.';
+      }
+    }
+  </script>
+</body>
+</html>
